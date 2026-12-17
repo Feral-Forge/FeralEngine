@@ -1,9 +1,9 @@
-short_name = "godot"
-name = "Godot Engine"
+short_name = "feral"
+name = "Feral Engine"
 major = 4
 minor = 8
 patch = 0
 status = "stable"
 module_config = ""
-website = "https://godotengine.org"
+website = ""
 docs = "4.8"

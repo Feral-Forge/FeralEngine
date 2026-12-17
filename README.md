@@ -1,76 +1,102 @@
-# Godot Engine
+# Feral Engine
 
 <p align="center">
-  <a href="https://godotengine.org">
-    <img src="misc/logo/logo_outlined.svg" width="400" alt="Godot Engine logo">
-  </a>
+  <img src="misc/logo/logo_outlined.svg" width="400" alt="Feral Engine logo">
 </p>
 
-## 2D and 3D cross-platform game engine
+## A specialized 2D and 3D game engine
 
-**[Godot Engine](https://godotengine.org) is a feature-packed, cross-platform
-game engine to create 2D and 3D games from a unified interface.** It provides a
-comprehensive set of [common tools](https://godotengine.org/features), so that
-users can focus on making games without having to reinvent the wheel. Games can
-be exported with one click to a number of platforms, including the major desktop
-platforms (Linux, macOS, Windows), mobile platforms (Android, iOS), as well as
-Web-based platforms and [consoles](https://godotengine.org/consoles).
+**Feral Engine is a private, branded Godot 4.8 source distribution created for Feral Forge games.**
+It keeps Godot's cross-platform editor and runtime, with a Feral look, a Feral editor theme,
+built-in Steam support and optional Discord Rich Presence.
 
-## Free, open source and community-driven
+One source tree builds two editions:
 
-Godot is completely free and open source under the very permissive [MIT license](https://godotengine.org/license).
-No strings attached, no royalties, nothing. The users' games are theirs, down
-to the last line of engine code. Godot's development is fully independent and
-community-driven, empowering users to help shape their engine to match their
-expectations. It is supported by the [Godot Foundation](https://godot.foundation/)
-not-for-profit.
+| Edition | Editor executable | Use it for |
+| --- | --- | --- |
+| Feral Engine | `feral.windows.editor.x86_64.exe` | GDScript projects |
+| Feral Engine C# | `feral.windows.editor.x86_64.mono.exe` + `GodotSharp/` | C# (.NET) projects |
 
-Before being open sourced in [February 2014](https://github.com/godotengine/godot/commit/0b806ee0fc9097fa7bda7ac0109191c9c5e0a1ac),
-Godot had been developed by [Juan Linietsky](https://github.com/reduz) and
-[Ariel Manzur](https://github.com/punto-) for several years as an in-house
-engine, used to publish several work-for-hire titles.
+Either edition can also be built with Discord presence (adds `.discord` to the file names).
 
-![Screenshot of a 3D scene in the Godot Engine editor](https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg)
+Feral Engine includes:
 
-## Getting the engine
+- Feral application, editor, project, document and platform artwork.
+- A dark default editor theme with a `#da2e2e` accent and `#1a1a1a` base.
+- GodotSteam 4.22.1 compiled in (`Steam`, `SteamMultiplayerPeer`, `SteamPacketPeer`).
+- The `DiscordPresence` singleton (Windows x64, see `modules/discord_presence/README.md`).
+- `feral` executable names and `official` build metadata.
 
-### Binary downloads
+![Screenshot of a game project in the Feral Engine editor](docs/feral-editor-preview.png)
 
-Official binaries for the Godot editor and the export templates can be found
-[on the Godot website](https://godotengine.org/download).
+## Building on Windows
 
-### Compiling from source
+Run these from a **Developer PowerShell for Visual Studio** in this folder.
+Everything lands in `bin/`. Add `-j8` (or your core count) to any `scons` line.
 
-[See the official docs](https://docs.godotengine.org/en/latest/engine_details/development/compiling)
-for compilation instructions for every supported platform.
+### Feral Engine (GDScript)
 
-## Community and contributing
+```powershell
+scons platform=windows arch=x86_64 d3d12=no angle=no accesskit=no module_godotsteam_enabled=yes target=editor
+scons platform=windows arch=x86_64 d3d12=no angle=no accesskit=no module_godotsteam_enabled=yes target=template_release
+```
 
-Godot is not only an engine but an ever-growing community of users and engine
-developers. The main community channels are listed [on the homepage](https://godotengine.org/community).
+### Feral Engine C#
 
-The best way to get in touch with the core engine developers is to join the
-[Godot Contributors Chat](https://chat.godotengine.org).
+Needs the .NET SDK 8 or newer. Three steps: build with C#, generate the C# glue, build the .NET assemblies.
 
-To get started contributing to the project, see the [contributing guide](CONTRIBUTING.md).
-This document also includes guidelines for reporting bugs.
+```powershell
+scons platform=windows arch=x86_64 d3d12=no angle=no accesskit=no module_godotsteam_enabled=yes module_mono_enabled=yes target=editor
+bin\feral.windows.editor.x86_64.mono.exe --headless --generate-mono-glue modules/mono/glue
+python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin --godot-platform=windows --push-nupkgs-local C:\FeralNuGet
+scons platform=windows arch=x86_64 d3d12=no angle=no accesskit=no module_godotsteam_enabled=yes module_mono_enabled=yes target=template_release
+```
 
-## Documentation and demos
+`--push-nupkgs-local` puts the Feral `Godot.NET.Sdk` packages in `C:\FeralNuGet`. Add that folder as a
+NuGet source so C# games compile against Feral's API, including the `Steam` and `DiscordPresence` classes:
 
-The official documentation is hosted on [Read the Docs](https://docs.godotengine.org).
-It is maintained by the Godot community in its own [GitHub repository](https://github.com/godotengine/godot-docs).
+```powershell
+dotnet nuget add source C:\FeralNuGet --name FeralNuGet
+```
 
-The [class reference](https://docs.godotengine.org/en/latest/classes/)
-is also accessible from the Godot editor.
+### Discord builds
 
-We also maintain official demos in their own [GitHub repository](https://github.com/godotengine/godot-demo-projects)
-as well as the [Asset Store](https://store.godotengine.org/).
+Add these to any build line above:
 
-There are also a number of other
-[learning resources](https://docs.godotengine.org/en/latest/community/tutorials.html)
-provided by the community, such as text and video tutorials, demos, etc.
-Consult the [community channels](https://godotengine.org/community)
-for more information.
+```
+module_discord_presence_enabled=yes extra_suffix=discord
+```
 
-[![Code Triagers Badge](https://www.codetriage.com/godotengine/godot/badges/users.svg)](https://www.codetriage.com/godotengine/godot)
-[![Translate on Weblate](https://hosted.weblate.org/widgets/godot-engine/-/godot/svg-badge.svg)](https://hosted.weblate.org/engage/godot-engine/?utm_source=widget)
+Template builds also add `disable_path_overrides=yes`. Ship `discord_partner_sdk.dll` (and the SDK's
+`License-Notices.txt`) next to the executable.
+
+## SDKs (not in git)
+
+Valve and Discord do not allow their SDKs to be redistributed. They live in ignored folders:
+
+- Steamworks SDK: merge its `sdk` folder into `modules/godotsteam/sdk/`
+  (needs `public/steam/steam_api.h` and `redistributable_bin/win64/steam_api64.lib` + `.dll`).
+- Discord Social SDK 1.10.19337: see `modules/discord_presence/README.md`.
+
+Without an SDK, that module switches itself off and the engine still builds.
+
+## Updating to a newer Godot
+
+This repository keeps Godot's history, with Godot's repository as the `upstream` remote.
+
+```powershell
+git fetch upstream tag 4.8.1-stable
+git merge 4.8.1-stable
+```
+
+Fix any conflicts, set the new version in `version.py`, and rebuild.
+`FERAL_REBRAND.md` lists every file the rebrand touches.
+
+## Licensing and origin
+
+Feral Engine is based on Godot Engine 4.8 and remains subject to Godot's MIT license. GodotSteam is
+included under its MIT license. Required copyright, author and third-party notices are kept in this
+repository.
+
+This repository is an independent rebrand and is not affiliated with or endorsed by the Godot Engine
+project or the Godot Foundation.

@@ -357,9 +357,9 @@ EditorThemeManager::ThemeConfiguration EditorThemeManager::_create_theme_config(
 				preset_accent_color = Color(0.15, 0.55, 0.82);
 				preset_base_color = Color(0.89, 0.86, 0.79);
 				preset_contrast = light_contrast;
-			} else { // Default
-				preset_accent_color = Color(0.337, 0.62, 1.0);
-				preset_base_color = Color(0.161, 0.161, 0.161);
+			} else { // Default (Feral)
+				preset_accent_color = Color(0.855, 0.180, 0.180); // #da2e2e
+				preset_base_color = Color(0.102, 0.102, 0.102); // #1a1a1a
 			}
 
 			config.accent_color = preset_accent_color;

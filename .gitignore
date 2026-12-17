@@ -24,6 +24,10 @@
 
 /custom.py
 
+# Valve's Steamworks SDK is proprietary and must be supplied locally.
+/modules/godotsteam/sdk/*
+!/modules/godotsteam/sdk/README.md
+
 #############################
 ### Godot generated files ###
 #############################

@@ -1,0 +1,13 @@
+{
+  "version": "1.10.19337",
+  "source": "Owner download from Discord Developer Portal",
+  "archive": "DiscordSocialSdk-1.10.19337.zip",
+  "archive_sha256": "d784097504685953849cc2842561d8a8013326fe0b8df65a1de63ddefde62045",
+  "files": {
+    "include/discordpp.h": "822e71509bf11b7155becca5fb00d215a7db7b305f357c0f3b5f6e27ff45b6ab",
+    "include/cdiscord.h": "86ef9280ab8432493952bb974bd18c5a25d7725011393b5dba05162bcfdb3371",
+    "lib/release/discord_partner_sdk.lib": "ee7b6f78e7043dd9fae0641d24b0d6ed989359f89396be2e67ad3fbc60c70bd7",
+    "bin/release/discord_partner_sdk.dll": "f9953495b0d6263cc0b926e70f00adc2e3dda478e216ac6c8b36ba23840ab8ee",
+    "License-Notices.txt": "e8afa66340c225431e69768543cc34a7240f3494a9d759189fe118620ea8eebf"
+  }
+}
