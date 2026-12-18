@@ -11,5 +11,11 @@ def can_build(env, platform):
     )
 
 
+def is_enabled():
+    # Off unless a build asks for it with module_discord_presence_enabled=yes,
+    # so the plain editions never need discord_partner_sdk.dll.
+    return False
+
+
 def configure(env):
     pass
